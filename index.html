@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Psyanctuary · A butterfly-collecting Twitch extension</title>
+  <meta name="description" content="Psyanctuary is a free Twitch extension for psy_xo's channel: check in each stream, discover painted butterflies, hatch eggs and grow your own Psyanctuary.">
+  <meta name="theme-color" content="#0c0817">
+  <meta property="og:title" content="Psyanctuary">
+  <meta property="og:description" content="Check in each stream, discover painted butterflies and grow your own Psyanctuary. A free Twitch extension for psy_xo's channel.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://psyxo.co.uk/img/panel-home.webp">
+  <meta property="og:url" content="https://psyxo.co.uk/">
+  <link rel="canonical" href="https://psyxo.co.uk/">
+  <link rel="icon" href="img/psy-xo.webp" type="image/webp">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#overview" data-route="overview" aria-label="Psyanctuary home">
+        <img src="img/psy-xo.webp" alt="" width="34" height="34">
+        <span>Psyanctuary</span>
+      </a>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#overview" data-route="overview">Overview</a>
+        <a href="#privacy" data-route="privacy">Privacy</a>
+        <a href="#terms" data-route="terms">Terms</a>
+      </nav>
+      <a class="btn btn-sm btn-gold top-cta" href="https://www.twitch.tv/psy_xo" rel="noopener" target="_blank">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3 3 6.8V20h4.5v2.5H10l2.5-2.5h3.7L21 15.2V3H4.5Zm14.7 11.3-2.9 2.9h-4.6l-2.5 2.5v-2.5H5.4V4.8h13.8v9.5Zm-3-6.4v4.5h-1.7V7.9h1.7Zm-4.6 0v4.5H9.9V7.9h1.7Z"/></svg>
+        <span>Open on Twitch</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ======================= OVERVIEW ======================= -->
+    <section class="route" id="route-overview" data-title="Psyanctuary · A butterfly-collecting Twitch extension">
+
+      <div class="hero">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="wrap hero-in">
+          <div class="hero-copy">
+            <p class="eyebrow">A Twitch extension for psy_xo's channel</p>
+            <h1>Every wing<br>carries a memory.</h1>
+            <p class="lead">Psyanctuary turns watching the stream into a gentle collection. Check in once each stream, discover hand-painted butterflies, hatch eggs, tend a meadow, and watch your own little sanctuary come to life.</p>
+            <div class="cta-row">
+              <a class="btn btn-gold" href="https://www.twitch.tv/psy_xo" rel="noopener" target="_blank">Find it on psy_xo's channel</a>
+              <a class="btn btn-ghost" href="https://dashboard.twitch.tv/extensions/nl1xfxw9593s71t3ormlyblfozrv56" rel="noopener" target="_blank">View on Twitch Extensions</a>
+            </div>
+            <ul class="facts">
+              <li>Free to play</li>
+              <li>Desktop and the Twitch mobile app</li>
+              <li>No ads, no cookies</li>
+            </ul>
+          </div>
+          <div class="hero-art">
+            <img class="hero-bfly" src="img/psy-xo.webp" alt="" aria-hidden="true">
+            <figure class="device">
+              <img src="img/panel-home.webp" alt="The Psyanctuary panel: a night garden where your butterflies fly, your gratitude tier and your check-in streak" width="636" height="1000">
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <section class="band" aria-labelledby="how">
+        <div class="wrap">
+          <p class="eyebrow center">How it works</p>
+          <h2 id="how" class="center">Three steps, once a stream</h2>
+          <ol class="steps">
+            <li>
+              <span class="num">1</span>
+              <h3>Check in</h3>
+              <p>Type <code>!checkin</code> in chat, redeem the check-in reward with Channel Points, or press Check In in the panel. Once per stream is all it takes.</p>
+            </li>
+            <li>
+              <span class="num">2</span>
+              <h3>Discover a butterfly</h3>
+              <p>Every check-in brings a butterfly. Find a new one to add it to your collection, or a duplicate to raise its stars and earn nectar.</p>
+            </li>
+            <li>
+              <span class="num">3</span>
+              <h3>Grow your Psyanctuary</h3>
+              <p>Build streaks, hatch eggs and plant flowers. The more you find, the more your garden glows with thanks.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="f1">
+        <div class="wrap feature">
+          <div class="feature-copy">
+            <p class="eyebrow">The collection</p>
+            <h2 id="f1">Over forty butterflies, each with its own story</h2>
+            <p>Every butterfly is hand-painted and carries a little lore from the channel's history. Until you find one, it stays a silhouette, so every discovery is a surprise.</p>
+            <ul class="rarities" aria-label="Rarities">
+              <li class="r-common">Common</li>
+              <li class="r-rare">Rare</li>
+              <li class="r-epic">Epic</li>
+              <li class="r-legendary">Legendary</li>
+              <li class="r-psyonic"><span>Psyonic</span></li>
+              <li class="r-seasonal">Seasonal Exclusive</li>
+            </ul>
+          </div>
+          <figure class="device device-sm"><img src="img/panel-collection.webp" alt="The collection: found butterflies with their rarity and type, and undiscovered ones as silhouettes" loading="lazy" width="636" height="1000"></figure>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="f2">
+        <div class="wrap feature flip">
+          <div class="feature-copy">
+            <p class="eyebrow">Hatching</p>
+            <h2 id="f2">Pair two butterflies, raise what hatches</h2>
+            <p>Lay an egg in your nest from two butterflies you own. It grows a stage every time you check in, from egg to caterpillar to chrysalis. Some pairings hide a secret, and rarer nests hatch faster.</p>
+          </div>
+          <figure class="device device-sm"><img src="img/panel-hatching.webp" alt="Hatching: a caterpillar growing in a nest, and an empty Psyonic nest ready for an egg" loading="lazy" width="636" height="1000"></figure>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="f3">
+        <div class="wrap feature">
+          <div class="feature-copy">
+            <p class="eyebrow">Metin's Meadow</p>
+            <h2 id="f3">Plant flowers that call to the butterflies</h2>
+            <p>Spend nectar on five flower beds. As they bloom, they draw in butterflies of their kind. Metin, the meadow keeper, looks after your beds and tells you when they reach full bloom. Some say certain mixes draw something rarer.</p>
+          </div>
+          <figure class="device device-sm"><img src="img/panel-meadow.webp" alt="Metin's Meadow: five flower beds budding, with Metin the meadow keeper" loading="lazy" width="636" height="1000"></figure>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="f4">
+        <div class="wrap">
+          <div class="cards">
+            <article class="card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4z M8 20h8 M12 16v4"/></svg>
+              <h3>Moments on stream</h3>
+              <p>Find something truly rare and the whole stream sees it, with a full-screen reveal and a shout-out in chat.</p>
+            </article>
+            <article class="card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 M12 7v5l3 2 M17 3h4v4"/></svg>
+              <h3>Seasonal events</h3>
+              <p>Limited butterflies arrive for special dates through the year, each with its own celebration.</p>
+            </article>
+            <article class="card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z M9 12l2 2 4-4"/></svg>
+              <h3>Private by design</h3>
+              <p>No ads, cookies or tracking. Delete all of your data yourself at any time from the panel's settings.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="faq">
+        <div class="wrap narrow">
+          <h2 id="faq" class="center">Questions</h2>
+          <div class="faq">
+            <details>
+              <summary>Where do I find Psyanctuary?</summary>
+              <p>On <a href="https://www.twitch.tv/psy_xo" rel="noopener" target="_blank">psy_xo's Twitch channel</a>. On desktop it sits in the panels below the stream; in the Twitch mobile app, look for it under the stream. You don't need to install anything.</p>
+            </details>
+            <details>
+              <summary>Does it cost anything?</summary>
+              <p>No. Psyanctuary is free. Checking in with Channel Points is optional; <code>!checkin</code> in chat works just as well.</p>
+            </details>
+            <details>
+              <summary>Why does the panel ask to share my Twitch name?</summary>
+              <p>Twitch keeps you anonymous to extensions until you choose otherwise. Sharing your name lets the panel show your own collection and check you in. If you only use chat, you never need to share it.</p>
+            </details>
+            <details>
+              <summary>Can I delete my data?</summary>
+              <p>Yes. Open the panel's settings (the gear at the top) and choose to delete your data. It removes your save and history straight away. See the <a href="#privacy" data-route="privacy">privacy notice</a> for details.</p>
+            </details>
+            <details>
+              <summary>I checked in on a stream I missed in the panel. Is it saved?</summary>
+              <p>Yes. Check-ins from chat and Channel Points are saved to your Twitch account, and appear in the panel whenever you open it.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="band final">
+        <div class="wrap narrow center">
+          <h2>Your butterflies are waiting</h2>
+          <p class="lead">Join psy_xo's stream, check in, and see what you find.</p>
+          <a class="btn btn-gold" href="https://www.twitch.tv/psy_xo" rel="noopener" target="_blank">Watch psy_xo on Twitch</a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ======================= PRIVACY / TERMS ======================= -->
+    <section class="route doc-route" id="route-privacy" data-title="Privacy notice · Psyanctuary" data-src="privacy.html" hidden>
+      <div class="wrap narrow"><article class="doc" aria-live="polite"><p class="muted">Loading the privacy notice…</p></article></div>
+    </section>
+    <section class="route doc-route" id="route-terms" data-title="Terms of use · Psyanctuary" data-src="terms.html" hidden>
+      <div class="wrap narrow"><article class="doc" aria-live="polite"><p class="muted">Loading the terms…</p></article></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div class="foot-brand">
+        <img src="img/psy-xo.webp" alt="" width="28" height="28">
+        <div><b>Psyanctuary</b><span>Made by QuasixSEVEN for psy_xo</span></div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#overview" data-route="overview">Overview</a>
+        <a href="#privacy" data-route="privacy">Privacy</a>
+        <a href="#terms" data-route="terms">Terms</a>
+        <a href="https://www.twitch.tv/psy_xo" rel="noopener" target="_blank">psy_xo on Twitch</a>
+      </nav>
+      <p class="fine">© <span id="year">2026</span> Psyanctuary. Twitch is a trademark of Twitch Interactive, Inc. Psyanctuary is an independent extension and is not made or endorsed by Twitch.</p>
+    </div>
+  </footer>
+</body>
+</html>
