@@ -79,9 +79,10 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 .hero-bfly { position: absolute; width: 74%; top: -14%; left: -10%; opacity: .2; filter: blur(1px) drop-shadow(0 0 40px #e879f9); animation: drift 9s ease-in-out infinite alternate; pointer-events: none; }
 @keyframes drift { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-14px) rotate(-2deg); } }
 
-/* ---------- device frame ---------- */
-.device { position: relative; margin: 0; width: min(330px, 100%); padding: 10px; border-radius: 30px; background: linear-gradient(160deg, #2b2147, #14102a 55%, #2b2147); box-shadow: 0 0 0 1px #ffffff14, 0 40px 80px -30px #000, 0 0 90px -20px #8b5cf666; }
-.device img { width: 100%; height: auto; border-radius: 21px; }
+/* ---------- frameless panel previews ---------- */
+/* Keep screenshots frameless when refreshing assets: no outer padding, purple bezel or extra border. Upload tightly cropped panel captures without baked-in device frames. */
+.device { position: relative; margin: 0; width: min(330px, 100%); padding: 0; border: 0; background: none; box-shadow: none; }
+.device img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 50px -24px #000, 0 0 60px -25px #8b5cf655; }
 .device-sm { width: min(300px, 100%); justify-self: center; }
 
 /* ---------- bands ---------- */
