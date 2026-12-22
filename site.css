@@ -82,7 +82,7 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 /* ---------- frameless panel previews ---------- */
 /* Keep screenshots frameless when refreshing assets: no outer padding, purple bezel or extra border. Upload tightly cropped panel captures without baked-in device frames. */
 .device { position: relative; margin: 0; width: min(330px, 100%); padding: 0; border: 0; background: none; box-shadow: none; }
-.device img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 50px -24px #000, 0 0 60px -25px #8b5cf655; }
+.device img { width: 100%; height: auto; border-radius: 0; box-shadow: 0 24px 50px -24px #000, 0 0 60px -25px #8b5cf655; }
 .device-sm { width: min(300px, 100%); justify-self: center; }
 
 /* ---------- bands ---------- */
