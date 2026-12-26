@@ -1,8 +1,8 @@
 # psyxo-site
 
-The public website for **Psyanctuary**, the butterfly-collecting Twitch extension for psy_xo's channel, served by GitHub Pages at <https://psyxo.co.uk>.
+The public creator website for **Psy_XO** and home of **Psyanctuary**, her butterfly-collecting Twitch extension, served by GitHub Pages at <https://psyxo.co.uk>.
 
-- `index.html`, `site.css`, `site.js`: one page with Overview, Privacy and Terms tabs (`#privacy`, `#terms`).
+- `index.html`, `site.css`, `site.js`: creator homepage (`#overview`, default), dedicated game page (`#psyanctuary`), and Privacy/Terms routes (`#privacy`, `#terms`). Keep creator-specific styling scoped to `.creator`; preserve frameless `.device` screenshots without extra bezels or padding.
 - `privacy.html`, `terms.html` (styled by `legal.css`): the privacy notice and terms. They are copies of the game server's `/privacy.html` and `/terms.html`, which the Twitch panel links to: when one changes, change the other to match.
 - `img/`: the Psy XO butterfly and screenshots of the panel (made-up viewer).
 - `CNAME`: the custom domain. `.nojekyll`: serve the files as they are.

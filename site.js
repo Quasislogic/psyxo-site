@@ -1,8 +1,8 @@
-// Psyanctuary public site: Overview / Privacy / Terms as tabs on one page (#privacy, #terms).
+// Psyanctuary public site: Home / Psyanctuary / Privacy / Terms as tabs on one page (#privacy, #terms).
 // The privacy notice and terms are read from privacy.html and terms.html in this site (copies of the
 // game server's /privacy.html and /terms.html, which the Twitch panel links to: keep them in step).
 (() => {
-  const routes = ['overview', 'privacy', 'terms'];
+  const routes = ['overview', 'psyanctuary', 'privacy', 'terms'];
   const loaded = {};
 
   async function loadDoc(section) {
@@ -39,7 +39,7 @@
     document.querySelectorAll('.tabs a, .foot-links a[data-route]').forEach(a => {
       if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    if (scroll) window.scrollTo(0, 0);
+    if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   const current = () => (location.hash || '#overview').slice(1);
