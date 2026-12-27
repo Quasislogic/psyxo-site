@@ -4,6 +4,7 @@
 (() => {
   const routes = ['overview', 'psyanctuary', 'privacy', 'terms'];
   const loaded = {};
+  let title = document.title;
 
   async function loadDoc(section) {
     const box = section.querySelector('.doc');
@@ -32,7 +33,7 @@
       const sec = document.getElementById('route-' + r);
       sec.hidden = r !== name;
       if (r === name) {
-        document.title = sec.dataset.title;
+        title = sec.dataset.title; drawTitle();
         if (sec.dataset.src && !loaded[sec.id]) { loaded[sec.id] = true; loadDoc(sec); }
       }
     }
@@ -44,7 +45,8 @@
 
   // ---------- what the game's server knows about her Twitch channel ----------
   // It asks Twitch and this page asks the server: when the page opens, then /live once a minute and /channel every ten minutes
-  // while somebody is looking. No cookies, nothing sent along, nothing kept, and the browser never contacts Twitch itself.
+  // while somebody is looking. In a tab in the background only /live, every three minutes: its title says when she goes live.
+  // No cookies, nothing sent along, nothing kept, and the browser never contacts Twitch itself.
   const API = 'https://psyanctuary.psyxo.co.uk/api/', MIN = 60000;
   const all = sel => document.querySelectorAll(sel);
   let stream = null, plan = [], lit = false, timer = 0, busy = false, liveAsked = 0, liveHeard = 0, planAsked = 0, planHeard = 0;
@@ -91,10 +93,15 @@
       n.dataset.usual ??= n.textContent;
       n.textContent = next.map(s => (s.at <= now ? 'Any minute now' : `${day(s.at, now)} ${clock(s.at)}`)).join(' · ') || n.dataset.usual;
     });
+    if (first) all('[data-calendar]').forEach(n => { n.hidden = false; });      // once shown it stays: somebody may have it open
   }
+
+  /** "🔴 LIVE · Psy_XO · ..." while she is live: the front of a title is all that shows on a narrow tab. */
+  function drawTitle() { document.title = (stream ? '🔴 LIVE · ' : '') + title; }
 
   function drawLive() {
     const on = Boolean(stream);
+    drawTitle();
     all('[data-live]').forEach(n => { n.hidden = !on; });
     all('[data-offline]').forEach(n => { n.hidden = on; });
     document.documentElement.classList.toggle('is-live', on);
@@ -125,7 +132,7 @@
   }
 
   async function look() {
-    if (busy || document.hidden) return;
+    if (busy) return;
     clearTimeout(timer); busy = true;
     const jobs = [];
     if (Date.now() - liveAsked > 20000) {
@@ -134,7 +141,7 @@
         if (Date.now() - liveHeard > 5 * MIN) stream = null;      // no answer for five minutes: rather no button than a wrong one
       }).then(drawLive));
     }
-    if (Date.now() - planAsked > 10 * MIN) {
+    if (!document.hidden && Date.now() - planAsked > 10 * MIN) {
       planAsked = Date.now();
       jobs.push(ask('channel').then(a => {
         plan = (Array.isArray(a.next) ? a.next : []).map(s => ({ at: new Date(s?.at), game: typeof s?.game === 'string' ? s.game : '' })).filter(s => !Number.isNaN(+s.at)).sort((x, y) => x.at - y.at).slice(0, 3);
@@ -143,7 +150,7 @@
       }).catch(() => { if (Date.now() - planHeard > 3 * 60 * MIN) plan = []; }));
     }
     await Promise.allSettled(jobs);
-    busy = false; timer = setTimeout(look, MIN);
+    busy = false; timer = setTimeout(look, document.hidden ? 3 * MIN : MIN);
     drawPlan();
   }
 

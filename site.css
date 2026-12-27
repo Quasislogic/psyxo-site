@@ -264,6 +264,20 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 .stream-links b, .stream-links small { display: block; }
 .stream-links b { font-size: 16px; }
 .stream-links small { font-size: 13px; color: var(--creator-muted); }
+/* "Add to your calendar": a row like the others that opens four ways */
+.cal { border-bottom: 1px solid #ffffff13; }
+.cal summary { display: flex; align-items: center; gap: 16px; padding: 15px 0; color: #d8c4ff; cursor: pointer; list-style: none; }
+.cal summary::-webkit-details-marker { display: none; }
+.cal summary::after { content: '+'; margin-left: auto; font-size: 22px; line-height: 1; transition: transform .2s; }
+.cal[open] summary::after { transform: rotate(45deg); }
+.cal summary:hover { color: #fff; }
+.cal-ways { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding-top: 3px; }
+.cal-ways a, .cal-ways button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; width: 100%; margin: 0; padding: 11px 14px; border: 1px solid #ffffff12; border-radius: 14px; background: #ffffff08; color: #fff; font: inherit; line-height: 1.4; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; transition: background .2s, border-color .2s; }
+.cal-ways a:hover, .cal-ways button:hover { background: #ffffff12; border-color: #ffffff2b; }
+.cal-ways b { font-size: 15px; overflow-wrap: anywhere; }
+.cal-ways .copied { border-color: #8fe3b8a6; }
+.cal-ways .copied b { color: #b9f5d6; }
+.creator-band .cal p:not(.creator-kicker) { padding: 12px 0 18px; font-size: 13px; line-height: 1.55; }
 .channel-card { display: grid; justify-items: center; gap: 12px; padding: 42px 24px; text-align: center; background: radial-gradient(ellipse at 50% 0%,#40236a,transparent 78%),#171026; border-radius: 24px; }
 .channel-card h3 { font: 800 30px/1.2 var(--body); }
 .places { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; width: 100%; max-width: 400px; margin-top: 12px; text-align: left; }
