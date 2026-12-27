@@ -96,8 +96,8 @@
     if (first) all('[data-calendar]').forEach(n => { n.hidden = false; });      // once shown it stays: somebody may have it open
   }
 
-  /** "🔴 LIVE · Psy_XO · ..." while she is live: the front of a title is all that shows on a narrow tab. */
-  function drawTitle() { document.title = (stream ? '🔴 LIVE · ' : '') + title; }
+  /** "🔴 LIVE · World of Warcraft · Psy_XO · ..." while she is live: the front of a title is all that shows on a narrow tab. */
+  function drawTitle() { document.title = (stream ? '🔴 LIVE · ' + (stream.game ? stream.game + ' · ' : '') : '') + title; }
 
   function drawLive() {
     const on = Boolean(stream);
