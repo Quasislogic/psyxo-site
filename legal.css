@@ -1,4 +1,6 @@
 body { margin: 0; background: #0f0a1c; color: #e9e3f5; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+/* Nothing can be highlighted, by mouse or finger (owner's request). Right-click and long-press still copy the email address and links. */
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 main { max-width: 680px; margin: 0 auto; padding: 40px 22px 60px; }
 h1 { font: 600 30px/1.2 Georgia, serif; margin: 0 0 6px; }
 h2 { font-size: 18px; margin: 28px 0 6px; color: #f5d78a; }
