@@ -210,7 +210,7 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
   .foot-in { grid-template-columns: 1fr auto; }
   .foot-links { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; }
 }
-@media (max-width: 740px) { .top-social { display: none; } }
+@media (max-width: 860px) { .top-social { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -297,7 +297,73 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 /* First screen: Twitch (or the Live button) across, her four other channels below it. */
 .creator .hero-links { display: grid; grid-template-columns: repeat(4,auto); justify-content: start; gap: 12px; }
 .hero-links .btn { justify-content: center; padding: 13px 20px; }
-.hero-links :is(.btn-violet, .live-btn) { grid-column: 1 / -1; }
+.hero-links :is(.next-btn, .live-btn) { grid-column: 1 / -1; }
+
+/* ---------- the next stream (site.js writes the time; as big as the Live button, so nothing moves when she goes live) ---------- */
+.next-btn { position: relative; display: flex; align-items: center; gap: 15px; min-height: 80px; padding: 13px 24px; border-radius: 20px; color: #170d2b; text-decoration: none; background: linear-gradient(112deg,#efe4ff,#bfa6fc 52%,#a182f5); box-shadow: 0 20px 48px -22px #a78bfacc, inset 0 1px 0 #ffffffb3, inset 0 0 0 90px #fff0; transition: transform .15s, box-shadow .2s; }
+.next-btn:hover { transform: translateY(-2px); box-shadow: 0 26px 56px -22px #a78bfa, inset 0 1px 0 #ffffffb3, inset 0 0 0 90px #ffffff40; }
+.next-btn:hover::after { content: ''; position: absolute; inset: 100% 0 auto; height: 4px; }
+.next-btn > span { flex: 1; min-width: 0; }
+.next-btn > span.new { animation: live-in .45s ease-out; }
+.next-btn small, .next-btn b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.next-btn small { font: 600 14px/1.35 var(--body); color: #4a3575; }
+.next-btn b { font: 800 26px/1.25 var(--body); letter-spacing: -.02em; }
+.next-btn .ico { width: 28px; height: 28px; }
+
+/* ---------- clips from the stream ---------- */
+.clips-band { background: radial-gradient(ellipse at 82% 12%,#4a2a7a4d,transparent 50%); }
+.clips-in { display: grid; grid-template: 'head more' auto 'clips clips' auto / 1fr auto; align-items: end; gap: 32px 24px; }
+.clips-head { grid-area: head; }
+.clips-head h2 { margin-bottom: 10px; }
+.clips-in > .btn { grid-area: more; }
+.clips { grid-area: clips; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 22px; }
+.clip { position: relative; color: #f4edff; text-decoration: none; border-radius: 18px; transition: transform .15s; }
+.clip:hover { transform: translateY(-3px); }
+.clip:hover::after { content: ''; position: absolute; inset: 100% 0 auto; height: 4px; }
+.clip-pic { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #1b1231; box-shadow: 0 24px 44px -28px #000; }
+.clip-pic img { width: 100%; height: 100%; object-fit: cover; }
+.clip-pic::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff24, inset 0 -70px 50px -46px #0a041ad9; transition: box-shadow .2s; }
+.clip:hover .clip-pic::after { box-shadow: inset 0 0 0 1px #c9b0ff8c, inset 0 -70px 50px -46px #0a041a99; }
+.clip-play { position: absolute; z-index: 1; left: 14px; bottom: 14px; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #1c1033; background: #fff; box-shadow: 0 10px 24px -8px #000; }
+.clip-play .ico { width: 21px; height: 21px; }
+.clip b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin-top: 14px; font: 650 17px/1.4 var(--body); }
+.clip small { display: block; margin-top: 3px; font-size: 14px; color: var(--creator-muted); }
+
+/* ---------- the business page (business/index.html) ---------- */
+.creator.creator .biz-hero h1 { font-size: clamp(52px,7vw,94px); line-height: 1; letter-spacing: -.06em; }
+@media(min-width:681px) { .biz-hero .creator-hero-in { gap: 56px; } }
+.biz-hero .creator-lead { margin-top: 22px; max-width: 530px; font-size: 18px; }
+.creator .biz-cta { align-items: stretch; margin-top: 30px; }
+.biz-cta .next-btn { min-width: 330px; }
+button.btn { font-family: var(--body); cursor: pointer; -webkit-appearance: none; appearance: none; margin: 0; }
+.biz-cta .btn { min-width: 158px; justify-content: center; border-radius: 20px; }
+.btn.copied { border-color: #8fe3b8a6; color: #b9f5d6; }
+/* Everything on the card is measured in parts of its own width (cqw), so it looks the same at every size. */
+.bizcard { position: relative; container-type: inline-size; width: min(440px,100%); aspect-ratio: 1.62; margin: 0 auto; }
+.bizcard > div { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; border-radius: 5.5cqw; }
+.bizcard-back { transform: rotate(-9deg) translate(-3%,9%); background: linear-gradient(135deg,#d9c2ff,#8c62e0 48%,#5a2fa3); box-shadow: 0 34px 60px -30px #000, inset 0 0 0 1px #ffffff4d; }
+.bizcard-back img { position: absolute; left: -9%; bottom: -26%; width: 62%; height: auto; opacity: .34; filter: saturate(.4) brightness(1.5); }
+.bizcard-front { transform: rotate(3.5deg); padding: 30px 32px; padding: 6.8cqw 7.3cqw; background: radial-gradient(120% 130% at 92% -8%,#6a3fb5 0%,#3a2169 34%,transparent 66%), linear-gradient(150deg,#1e1338,#120a24); box-shadow: 0 44px 80px -34px #000, inset 0 0 0 1px #ffffff26, inset 0 1px 0 #ffffff40; animation: card-float 8s ease-in-out infinite alternate; }
+@keyframes card-float { from { transform: rotate(3.5deg) translateY(4px); } to { transform: rotate(2.2deg) translateY(-8px); } }
+.bizcard-front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(108deg,transparent 38%,#ffffff17 47%,#ffffff05 53%,transparent 62%); }
+.bizcard-front img { position: absolute; right: 5%; top: 7%; width: 37%; height: auto; filter: drop-shadow(0 12px 22px #0a041a99); }
+.creator .bizcard p { max-width: none; margin: 0; }
+.bizcard-name { font: 850 46px/1 var(--body); font-size: 10.4cqw; letter-spacing: -.07em; color: #fff; }
+.bizcard-name span { color: #ba9bfa; }
+.creator .bizcard p.bizcard-role { margin-top: 4cqw; font: 500 15px/1.4 var(--body); font-size: max(11px,3.45cqw); color: #d9caf5; }
+.bizcard-line { position: absolute; left: 7.3%; right: 7.3%; bottom: 9.6%; display: flex; justify-content: space-between; gap: 12px; padding-top: 3.4cqw; border-top: 1px solid #f3d38e66; font: 600 15px/1.4 var(--body); font-size: max(11px,3.45cqw); color: #f6dfa9; }
+.biz-ways { background: #100b1c; }
+.biz-why p + p { margin-top: 16px; }
+.biz-why p a { color: #d8c4ff; }
+.biz-write { background: radial-gradient(ellipse at 50% 110%,#53308a4d,transparent 62%); }
+.biz-write .creator-split { align-items: start; }
+.biz-list { list-style: none; margin: 0; padding: 14px 30px; border-radius: 24px; background: #171026; }
+.biz-list li { padding: 18px 0; border-bottom: 1px solid #ffffff14; }
+.biz-list li:last-child { border-bottom: 0; }
+.biz-list b { display: block; font-size: 17px; line-height: 1.5; color: #f4edff; }
+.biz-list span { color: var(--creator-muted); font-size: 15.5px; }
+.creator-band p.biz-fine { margin-top: 30px; font-size: 14px; line-height: 1.7; max-width: 470px; }
+.biz-fine a { color: #d8c4ff; }
 
 /* ---------- she is live on Twitch (site.js shows and hides these) ---------- */
 .live-dot { flex: none; width: 13px; height: 13px; border-radius: 50%; background: #fff; animation: live-dot 1.8s ease-out infinite; }
@@ -319,7 +385,8 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 @media(max-width:1000px) {
  .creator .hero-links { grid-template-columns: repeat(2,minmax(0,1fr)); justify-content: stretch; gap: 10px; max-width: 460px; }
  .hero-links .btn { padding: 13px 8px; }
- .live-btn { min-height: 74px; padding: 13px 18px; gap: 13px; }
+ .live-btn, .next-btn { min-height: 74px; padding: 13px 18px; gap: 13px; }
+ .next-btn { padding: 11px 18px; } .next-btn b { font-size: 24px; } .next-btn .ico { width: 25px; height: 25px; }
  .live-btn b { font-size: 27px; } .live-btn span { padding-left: 14px; font-size: 16px; } .live-btn .ico { width: 25px; height: 25px; }
 }
 @media(max-width:960px) {
@@ -327,6 +394,8 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
  .creator-hero-in { gap: 12px; min-height: 350px; }
  .creator h1 { font-size: clamp(60px,10vw,100px); }
  .creator-split { gap: 40px; }
+ .clips { gap: 16px; }
+ .clip b { font-size: 15.5px; }
  .creator-band { padding: 64px 0; }
  .journey-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .creator .cta-row { justify-content: flex-start; }
@@ -345,6 +414,16 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
  .creator-band { padding: 48px 0; }
  .creator-split { grid-template-columns: 1fr; gap: 28px; }
  .community-emblem { order: 2; }
+ .biz-hero .creator-lead { font-size: 17px; }
+ .creator .biz-cta .next-btn { width: 100%; min-width: 0; } .creator .biz-cta .btn { min-height: 52px; border-radius: 14px; }
+ .bizcard { width: min(360px,92%); margin: 44px auto 56px; }
+ .biz-list { padding: 8px 20px; } .biz-list li { padding: 14px 0; }
+ .clips-in { grid-template: 'head' auto 'clips' auto 'more' auto / minmax(0,1fr); gap: 24px; }
+ .clips { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 12px; }
+ .clip:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+ .clip:first-child:nth-last-child(odd) b { font-size: 17px; }
+ .clip b { margin-top: 10px; font-size: 14.5px; } .clip small { font-size: 13px; }
+ .clip:not(:first-child:nth-last-child(odd)) .clip-play { left: 9px; bottom: 9px; width: 34px; height: 34px; } .clip:not(:first-child:nth-last-child(odd)) .clip-play .ico { width: 16px; height: 16px; }
  .community-emblem img { width: 150px; }
  .creator-band .journey-grid p { font-size: 14px; }
  .journey-grid { gap: 9px; }
@@ -367,7 +446,12 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 @media(max-width:389px) {
  .live-sm em { display: none; }
  .live-btn { gap: 10px; padding: 13px 14px; }
+ .next-btn { gap: 10px; padding: 11px 14px; } .next-btn b { font-size: 22px; } .next-btn small { font-size: 13px; } .next-btn .ico { width: 22px; height: 22px; }
  .live-btn b { font-size: 24px; } .live-btn span { padding-left: 12px; font-size: 15px; } .live-btn small { font-size: 13px; } .live-btn .ico { width: 22px; height: 22px; }
 }
+/* The Live button needs more room than the Twitch logo: on phones the butterfly alone stands for her name then, and on the narrowest it makes way too. */
+@media(max-width:440px) { .is-live .brand > span { display: none; } }
+@media(max-width:375px) { .is-live .tabs a { padding: 7px 6px; } }
+@media(max-width:350px) { .is-live .brand { display: none; } .is-live .tabs { margin: 0 auto 0 -6px; } }
 @media(max-width:360px) { .brand > span { display:none; } }
-@media(max-width:350px) { .live-btn b { font-size: 22px; } .live-btn .ico { display: none; } }
+@media(max-width:350px) { .tabs a { padding: 7px 5px; } .live-btn b { font-size: 22px; } .live-btn .ico { display: none; } }

@@ -42,43 +42,142 @@
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  // The Live button. The game's server knows whether she is live on Twitch; this asks it when the page opens and then once
-  // a minute while somebody is looking. No cookies, nothing sent along, nothing kept. psyxo.co.uk/?preview=live shows it any time.
-  const LIVE_URL = 'https://psyanctuary.psyxo.co.uk/api/live', EVERY = 60000;
-  let asked = 0, heard = 0, busy = false, timer = 0, lit = false;
+  // ---------- what the game's server knows about her Twitch channel ----------
+  // It asks Twitch and this page asks the server: when the page opens, then /live once a minute and /channel every ten minutes
+  // while somebody is looking. No cookies, nothing sent along, nothing kept, and the browser never contacts Twitch itself.
+  const API = 'https://psyanctuary.psyxo.co.uk/api/', MIN = 60000;
+  const all = sel => document.querySelectorAll(sel);
+  let stream = null, plan = [], lit = false, timer = 0, busy = false, liveAsked = 0, liveHeard = 0, planAsked = 0, planHeard = 0;
 
-  function setLive(stream) {
+  async function ask(what) {
+    const res = await fetch(API + what, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(10000) });
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  }
+
+  // Times in words, always in the visitor's own time: "Tonight, 7pm", "Tomorrow, midday", "Wednesday, 2:30pm", "Fri 8 Jan, 7pm".
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function clock(d) {
+    const h = d.getHours(), m = d.getMinutes();
+    if (!m && h % 12 === 0) return h ? 'midday' : 'midnight';
+    return (h % 12 || 12) + (m ? ':' + String(m).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm');
+  }
+  function day(d, now) {
+    const date = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+    const days = Math.round((date(d) - date(now)) / 864e5), night = d.getHours() < 5;
+    if (days === 0) return night || d.getHours() >= 18 ? 'Tonight' : 'Today';
+    if (days === 1) return night && now.getHours() >= 5 ? 'Tonight' : 'Tomorrow';   // 1am belongs to the evening before
+    return days < 7 ? DAYS[d.getDay()] : `${DAYS[d.getDay()].slice(0, 3)} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  }
+  /** Is it another time where this visitor is than in the UK? Then the button says whose time it shows. */
+  function abroad(d) {
+    const there = timeZone => new Intl.DateTimeFormat('en-GB', { timeZone, dateStyle: 'short', timeStyle: 'short' }).format(d);
+    try { return there('Europe/London') !== there(undefined); } catch { return true; }
+  }
+
+  function drawPlan() {
+    const now = new Date(), next = plan.filter(s => now - s.at < 45 * MIN), first = next[0];
+    const late = first && first.at <= now, soon = first && (late ? 'Any minute now' : `${day(first.at, now)}, ${clock(first.at)}`);
+    all('[data-next]').forEach(n => {
+      const small = n.querySelector('small'), big = n.querySelector('b');
+      n.dataset.usual ??= small.textContent + '|' + big.textContent;
+      const [line, words] = first ? ['Next stream' + (first.game ? ' · ' + first.game : '') + (!late && abroad(first.at) ? ' · your time' : ''), soon] : n.dataset.usual.split('|');
+      if (big.textContent === words && small.textContent === line) return;
+      small.textContent = line; big.textContent = words;
+      n.classList.remove('new'); void n.offsetWidth; n.classList.add('new');
+    });
+    all('[data-plan]').forEach(n => {
+      n.dataset.usual ??= n.textContent;
+      n.textContent = next.map(s => (s.at <= now ? 'Any minute now' : `${day(s.at, now)} ${clock(s.at)}`)).join(' · ') || n.dataset.usual;
+    });
+  }
+
+  function drawLive() {
     const on = Boolean(stream);
-    document.querySelectorAll('[data-live]').forEach(n => { n.hidden = !on; });
-    document.querySelectorAll('[data-offline]').forEach(n => { n.hidden = on; });
-    document.querySelectorAll('[data-live-game]').forEach(n => { n.textContent = (on && stream.game) || 'on Twitch'; });
-    if (on !== lit) document.querySelectorAll('[data-live-say]').forEach(n => { n.textContent = on ? 'Psy_XO is live on Twitch now.' : ''; });
+    all('[data-live]').forEach(n => { n.hidden = !on; });
+    all('[data-offline]').forEach(n => { n.hidden = on; });
+    document.documentElement.classList.toggle('is-live', on);
+    all('[data-live-game]').forEach(n => { n.textContent = (on && stream.game) || 'on Twitch'; });
+    if (on !== lit) all('[data-live-say]').forEach(n => { n.textContent = on ? 'Psy_XO is live on Twitch now.' : ''; });
     lit = on;
   }
 
-  async function askLive() {
-    if (busy || document.hidden) return;
-    clearTimeout(timer); busy = true; asked = Date.now();
-    try {
-      const res = await fetch(LIVE_URL, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout?.(10000) });
-      if (!res.ok) throw new Error(res.status);
-      const answer = await res.json();
-      heard = Date.now();
-      setLive(answer.live === true ? { game: typeof answer.game === 'string' ? answer.game : '' } : null);
-    } catch {
-      if (Date.now() - heard > 5 * EVERY) setLive(null);   // no answer for five minutes: rather no button than a wrong one
-    }
-    busy = false;
-    timer = setTimeout(askLive, EVERY);
+  // A clip is a picture that opens on Twitch. Its title was written by a viewer: it is only ever put in as text.
+  function drawClips(list) {
+    const box = document.querySelector('[data-clips]'), grid = box?.querySelector('.clips');
+    if (!box) return;
+    const clips = (Array.isArray(list) ? list : []).filter(c => /^[\w-]{1,120}$/.test(c?.id) && typeof c.title === 'string' && c.title.trim()).slice(0, 3);
+    const ids = clips.map(c => c.id).join(' ');
+    if (grid.dataset.ids === ids) return;
+    grid.dataset.ids = ids;
+    grid.replaceChildren(...clips.map(c => {
+      const a = document.createElement('a'), pic = document.createElement('span'), img = document.createElement('img'), title = document.createElement('b'), game = document.createElement('small');
+      a.className = 'clip'; a.href = 'https://clips.twitch.tv/' + c.id; a.target = '_blank'; a.rel = 'noopener';
+      Object.assign(img, { loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer', width: 480, height: 272, alt: '', src: `${API}channel/clip/${c.id}` });
+      img.addEventListener('error', () => { a.remove(); box.hidden = !grid.children.length; });
+      pic.className = 'clip-pic'; pic.innerHTML = '<span class="clip-play"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span>'; pic.prepend(img);
+      title.textContent = c.title; game.textContent = typeof c.game === 'string' ? c.game : '';
+      a.append(pic, title, ...(game.textContent ? [game] : []));
+      return a;
+    }));
+    box.hidden = !clips.length;
   }
 
+  async function look() {
+    if (busy || document.hidden) return;
+    clearTimeout(timer); busy = true;
+    const jobs = [];
+    if (Date.now() - liveAsked > 20000) {
+      liveAsked = Date.now();
+      jobs.push(ask('live').then(a => { stream = a.live === true ? { game: typeof a.game === 'string' ? a.game : '' } : null; liveHeard = Date.now(); }).catch(() => {
+        if (Date.now() - liveHeard > 5 * MIN) stream = null;      // no answer for five minutes: rather no button than a wrong one
+      }).then(drawLive));
+    }
+    if (Date.now() - planAsked > 10 * MIN) {
+      planAsked = Date.now();
+      jobs.push(ask('channel').then(a => {
+        plan = (Array.isArray(a.next) ? a.next : []).map(s => ({ at: new Date(s?.at), game: typeof s?.game === 'string' ? s.game : '' })).filter(s => !Number.isNaN(+s.at)).sort((x, y) => x.at - y.at).slice(0, 3);
+        planHeard = Date.now();
+        drawClips(a.clips);
+      }).catch(() => { if (Date.now() - planHeard > 3 * 60 * MIN) plan = []; }));
+    }
+    await Promise.allSettled(jobs);
+    busy = false; timer = setTimeout(look, MIN);
+    drawPlan();
+  }
+
+  // Nothing here can be highlighted, so an address gets a button that copies it.
+  function copyButtons() {
+    all('[data-copy]').forEach(b => {
+      const word = b.querySelector('[data-word]'), usual = word.textContent; let back = 0;
+      b.addEventListener('click', async () => {
+        const text = b.dataset.copy; let ok = true;
+        try { await navigator.clipboard.writeText(text); } catch {
+          const field = Object.assign(document.createElement('textarea'), { value: text, readOnly: true });
+          field.style.cssText = 'position:fixed;top:0;opacity:0;user-select:text;-webkit-user-select:text';
+          document.body.append(field); field.select();
+          try { ok = document.execCommand('copy'); } catch { ok = false; }
+          field.remove(); b.focus();
+        }
+        word.textContent = ok ? 'Copied' : text; b.classList.toggle('copied', ok);
+        clearTimeout(back); back = setTimeout(() => { word.textContent = usual; b.classList.remove('copied'); }, 2500);
+      });
+    });
+  }
+
+  const tabbed = () => Boolean(document.getElementById('route-overview'));      // the business page has no tabs of its own
   const current = () => (location.hash || '#overview').slice(1);
-  window.addEventListener('hashchange', () => show(current(), true));
+  window.addEventListener('hashchange', () => { if (tabbed()) show(current(), true); });
   document.addEventListener('DOMContentLoaded', () => {
     const y = document.getElementById('year'); if (y) y.textContent = String(new Date().getFullYear());
+    copyButtons();
+    if (!tabbed()) return;
     show(current(), false);
-    if (new URLSearchParams(location.search).get('preview') === 'live') return setLive({ game: 'League of Legends' });
-    askLive();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - asked > 20000) askLive(); });
+    if (new URLSearchParams(location.search).get('preview') === 'live') {      // psyxo.co.uk/?preview=live shows the Live button any time
+      stream = { game: 'League of Legends' }; drawLive(); liveAsked = Infinity;
+    }
+    look();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
   });
 })();
