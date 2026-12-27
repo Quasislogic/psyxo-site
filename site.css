@@ -61,6 +61,9 @@ p { margin: 0; }
 .btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 12px; font: 600 15px var(--body); text-decoration: none; transition: transform .15s, box-shadow .2s, background .2s, border-color .2s; white-space: nowrap; }
 .btn svg { width: 17px; height: 17px; fill: currentColor; }
 .btn:hover { transform: translateY(-1px); }
+/* They lift on hover: the strip they leave below still counts as theirs, or they flicker with the pointer on that edge. */
+.btn, .social a, .places a { position: relative; }
+:is(.btn, .social a, .places a):hover::after { content: ''; position: absolute; inset: 100% 0 auto; height: 3px; }
 .btn-gold { background: linear-gradient(180deg, #f7e0a6, var(--gold2)); color: #23163a; box-shadow: 0 8px 26px -10px #f3d38e99, inset 0 1px 0 #fff6; }
 .btn-gold:hover { box-shadow: 0 12px 30px -10px #f3d38ecc, inset 0 1px 0 #fff6; }
 .btn-ghost { color: var(--text); border: 1px solid #ffffff26; background: #ffffff08; }
@@ -214,8 +217,9 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 .brand { font-family: var(--body); font-weight: 800; letter-spacing: .04em; }
 .brand-xo { color: var(--violet); }
 .tabs a[aria-current="page"] { color: #e0d2ff; background: #a78bfa16; }
-.btn-violet { color: #140c25; background: linear-gradient(135deg,#e3d1ff,#a78bfa); box-shadow: 0 10px 34px -15px #a78bfa99; }
-.btn-violet:hover { background: #e5d7ff; }
+/* On hover it brightens through an inner shadow: a gradient swapped for a flat colour can't fade, so the button would blink. */
+.btn-violet { color: #140c25; background: linear-gradient(135deg,#e3d1ff,#a78bfa); box-shadow: 0 10px 34px -15px #a78bfa99, inset 0 0 0 60px #fff0; }
+.btn-violet:hover { box-shadow: 0 14px 36px -14px #a78bfacc, inset 0 0 0 60px #ffffff47; }
 .creator { --creator-muted: #bfb3d2; }
 .creator-hero { position: relative; isolation: isolate; overflow: hidden; padding: 74px 0 0; background: #0f091c; }
 .creator-atmosphere { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 76% 34%, #54278266 0%, transparent 53%), radial-gradient(ellipse at 28% 88%, #53254b25, transparent 60%), linear-gradient(165deg,#171027,#0c0817 72%); }
