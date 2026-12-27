@@ -9,4 +9,4 @@
 - Display the streamer name as Psy_XO; preserve technical identifiers and URLs.
 
 - Match the screenshot's native corner curve with proportional CSS rounding (currently 5.5% / 3.5%); hide black corner pixels without clipping the outline. Verify visually after asset replacements.
-- Never rename, move or delete anything in `img/email/`: emails already sent load their signature pictures from there. Replacing a file changes it in old emails too. Keep them JPG or PNG (Outlook shows no WebP) and small.
+- Never rename, move or delete anything in `img/email/`: emails already sent load their signature pictures from there. Replacing a file changes it in old emails too. Give a changed picture a new file name as well: mail programs hold on to the old one. Keep them JPG or PNG (Outlook shows no WebP) and small.
