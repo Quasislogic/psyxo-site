@@ -305,6 +305,11 @@ p.eyebrow, .feature-copy p.eyebrow { font: 600 12.5px var(--body); letter-spacin
 .creator-band .journey-grid p { font-size: 15px; line-height: 1.6; }
 .journey-icon { color: #d1b5ff; font-size: 28px; }
 .community-band { background: radial-gradient(ellipse at 18% 50%,#39235345,transparent 50%); }
+.community-band .cta-row { align-items: center; gap: 14px 20px; }
+.creator-band .online-now { display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.4; }
+.online-now[hidden] { display: none; }
+.online-now b { color: #fff; font-variant-numeric: tabular-nums; }
+.online-now i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 4px #4ade8026; }
 .community-emblem { display: grid; place-items: center; }
 .community-emblem img { width: min(74%, 280px); height: auto; filter: drop-shadow(0 0 35px #b68afa30); }
 .sanctuary-preview { background: radial-gradient(ellipse at 78% 65%,#50347d35,transparent 48%),#100b1c; }

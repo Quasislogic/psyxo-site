@@ -131,6 +131,15 @@
     box.hidden = !clips.length;
   }
 
+  // "128 Psyonics online now": Discord's own rounded number. Without one, or with nobody there, nothing is shown.
+  function drawOnline(discord) {
+    const n = discord?.online, known = Number.isSafeInteger(n) && n > 0;
+    all('[data-online]').forEach(box => {
+      box.hidden = !known;
+      if (known) box.querySelector('b').textContent = `${n.toLocaleString('en-GB')} ${n === 1 ? 'Psyonic' : 'Psyonics'}`;
+    });
+  }
+
   async function look() {
     if (busy) return;
     clearTimeout(timer); busy = true;
@@ -146,8 +155,12 @@
       jobs.push(ask('channel').then(a => {
         plan = (Array.isArray(a.next) ? a.next : []).map(s => ({ at: new Date(s?.at), game: typeof s?.game === 'string' ? s.game : '' })).filter(s => !Number.isNaN(+s.at)).sort((x, y) => x.at - y.at).slice(0, 3);
         planHeard = Date.now();
-        drawClips(a.clips);
-      }).catch(() => { if (Date.now() - planHeard > 3 * 60 * MIN) plan = []; }));
+        drawClips(a.clips); drawOnline(a.discord);
+      }).catch(() => {
+        const silent = Date.now() - planHeard;
+        if (silent > 30 * MIN) drawOnline(null);
+        if (silent > 3 * 60 * MIN) plan = [];
+      }));
     }
     await Promise.allSettled(jobs);
     busy = false; timer = setTimeout(look, document.hidden ? 3 * MIN : MIN);
