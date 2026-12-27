@@ -138,6 +138,11 @@
       box.hidden = !known;
       if (known) box.querySelector('b').textContent = `${n.toLocaleString('en-GB')} ${n === 1 ? 'Psyonic' : 'Psyonics'}`;
     });
+    all('[data-online-short]').forEach(small => {      // the Discord tile in "Find Psy": "67 online" in place of "Psyonics"
+      small.dataset.usual ??= small.textContent;
+      small.textContent = known ? `${n.toLocaleString('en-GB')} online` : small.dataset.usual;
+      small.classList.toggle('is-online', known);
+    });
   }
 
   async function look() {
