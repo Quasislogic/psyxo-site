@@ -20,7 +20,7 @@
   <ul>
     <li>Your <b>Twitch user ID</b> and <b>username</b>, but only if you check in with <code>!checkin</code> in chat, redeem the check-in Channel Points reward, or press
       "Share your Twitch name" in the panel. Without that, the panel only sees the anonymous ID Twitch gives every extension.</li>
-    <li>If you are <b>in the chat while Psy_XO is live</b>, also without checking in: your Twitch user ID, username and display name, when you were first and last there in each stream and for how long, whether and when you last wrote (never what), and whether you checked in. Twitch only tells us this about viewers who are logged in. It is deleted after 90 days.</li>
+    <li>If you are an <b>active viewer</b> (in the chat, or with the panel open, while Psy_XO is live): that you were here, so that your character can play while you watch. See <a href="#here">Active viewers</a>.</li>
     <li>Your <b>game progress</b>: the butterflies you found, how many times, your check-in streak, your nests, eggs, nectar and flower beds, the butterflies you bonded with and the names you gave them (if any), how much nectar you poured into the Queen's Chrysalis and any Founder marks, and a history of each check-in and hatch (when it was, which stream, and which butterfly you found).</li>
     <li>If you redeem the Channel Points reward, the redemption's ID until Twitch has confirmed or refunded it (kept a week at most if Twitch cannot be reached).</li>
     <li>If the developer had to block you from checking in, that you are blocked.</li>
@@ -28,12 +28,21 @@
     <li>If you <b>sign up to test</b> the panel: your Twitch user ID, username and display name, when you signed up, and whether you have been added.</li>
   </ul>
   <p>We do not store your email, IP address, payment details, messages or anything else from your Twitch account.
-  While a stream runs, the chat bot asks Twitch who is in the chat, so that the streamer can see who is there and who is quietly watching, now and in the streams before.
-  An open panel counts as being there too, if you have shared your Twitch name with it. Only the game's admins can see that list.
   The panel uses no cookies, ads or analytics, and stores nothing on your device. The sign-up page for testers uses no cookies either.</p>
 
-  <h2>Why</h2>
-  <p>The list of who was in the chat is only there so that the streamer knows who comes to watch. Everything else is only there to run the game: to keep your butterflies and streak between streams, show your Psyanctuary in the panel,
+  <h2 id="here">Active viewers: your character plays while you watch</h2>
+  <p>Check in once, then just enjoy the stream. While you watch, your character plays along and earns XP for you,
+  and lurkers earn just as much as everybody else. (Testers have this first, everybody else gets it later.)</p>
+  <p>To keep that fair, characters only earn for active viewers: people who are really here while Psy_XO is live.
+  The game knows that from Twitch's list of who is in the chat, or from your open panel if you have shared your Twitch name with it.</p>
+  <ul>
+    <li><b>What we note down:</b> your Twitch name and ID, when you were here and for how long, when you were last active, and whether you checked in. Twitch's list has everybody on it, so this includes viewers who don't play.</li>
+    <li><b>Who can see it:</b> only the game's admins. They can also look back at earlier streams to see who came by. We never show it to other viewers, sell it or use it for ads.</li>
+    <li><b>How long we keep it:</b> 90 days, then it is deleted. Want it gone sooner? See <a href="#choices">Your choices</a>.</li>
+  </ul>
+
+  <h2>Why we store the rest</h2>
+  <p>Only to run the game: to keep your butterflies and streak between streams, show your Psyanctuary in the panel,
   and show your finds on the stream overlay and in chat. Your username and butterflies can therefore be seen by the
   channel's viewers, on stream and in chat.</p>
   <p>If you signed up to test, we use your sign-up only for that: the developer enters your name or ID in the extension's test list
@@ -50,7 +59,7 @@
   and the channel's streamer, Psy_XO, can see the data. We never sell or share it with anyone else. Twitch handles your Twitch account under
   <a href="https://www.twitch.tv/p/legal/privacy-notice/">Twitch's own privacy notice</a>.</p>
 
-  <h2>Your choices</h2>
+  <h2 id="choices">Your choices</h2>
   <ul>
     <li>You can play without sharing your name in the panel by using <code>!checkin</code> in chat, or not play at all.</li>
     <li>You can stop sharing your identity at any time in your Twitch settings (Settings &gt; Connections &gt; Extensions).</li>
