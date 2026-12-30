@@ -493,7 +493,7 @@ button.btn { font-family: var(--body); cursor: pointer; -webkit-appearance: none
 .boards-hero .wrap { position: relative; }
 .boards-hero h1 { font-size: clamp(34px, 5vw, 56px); color: #fff; }
 .boards-wrap { padding-bottom: 96px; }
-.boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-top: 14px; }
+.boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; padding-top: 14px; }
 .board { padding: 26px 24px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(180deg, #1a1230, #130d24); }
 .board h2 { font-size: 24px; }
 .board > p { margin: 5px 0 14px; color: var(--muted); font-size: 14px; }

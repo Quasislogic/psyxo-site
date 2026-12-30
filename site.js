@@ -161,7 +161,8 @@
         any ||= rows.length > 0; list.closest('.board').hidden = !rows.length;
         list.replaceChildren(...rows.map(r => {
           const li = el('li', r.rank <= 3 ? 'medal m' + r.rank : '', ''), who = el('span', 'who', ''), val = el('span', 'val', r.value.toLocaleString('en-GB')), extra = r.title || (r.best && `Rarest find: ${r.best}`);
-          who.append(el('b', r.name === null ? 'shy' : '', r.name ?? 'A shy Psyonic'));      // null: they have hidden their name if (extra) who.append(el('small', r.best ? 'best ' + String(r.best).toLowerCase().replace(/[^a-z]/g, '') : '', extra));
+          who.append(el('b', r.name === null ? 'shy' : '', r.name ?? 'A shy Psyonic'));      // null: they have hidden their name
+          if (extra) who.append(el('small', r.best ? 'best ' + String(r.best).toLowerCase().replace(/[^a-z]/g, '') : '', extra));
           val.append(el('span', 'sr-only', ' ' + UNIT[key](r.value))); li.append(el('i', 'rank', r.rank), who, val);
           return li;
         }));
