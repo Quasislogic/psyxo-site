@@ -157,11 +157,11 @@
       const v = await ask('leaderboard'), UNIT = { found: n => n === 1 ? 'butterfly' : 'butterflies', rarity: () => 'points', streak: n => n === 1 ? 'stream' : 'streams' };
       let any = false;
       box.querySelectorAll('[data-board]').forEach(list => {
-        const key = list.dataset.board, rows = (Array.isArray(v[key]) ? v[key] : []).filter(r => typeof r?.name === 'string' && Number.isFinite(r.value)).slice(0, 10);
+        const key = list.dataset.board, rows = (Array.isArray(v[key]) ? v[key] : []).filter(r => (typeof r?.name === 'string' || r?.name === null) && Number.isFinite(r.value)).slice(0, 10);
         any ||= rows.length > 0; list.closest('.board').hidden = !rows.length;
         list.replaceChildren(...rows.map(r => {
           const li = el('li', r.rank <= 3 ? 'medal m' + r.rank : '', ''), who = el('span', 'who', ''), val = el('span', 'val', r.value.toLocaleString('en-GB')), extra = r.title || (r.best && `Rarest find: ${r.best}`);
-          who.append(el('b', '', r.name)); if (extra) who.append(el('small', r.best ? 'best ' + String(r.best).toLowerCase().replace(/[^a-z]/g, '') : '', extra));
+          who.append(el('b', r.name === null ? 'shy' : '', r.name ?? 'A shy Psyonic'));      // null: they have hidden their name if (extra) who.append(el('small', r.best ? 'best ' + String(r.best).toLowerCase().replace(/[^a-z]/g, '') : '', extra));
           val.append(el('span', 'sr-only', ' ' + UNIT[key](r.value))); li.append(el('i', 'rank', r.rank), who, val);
           return li;
         }));
