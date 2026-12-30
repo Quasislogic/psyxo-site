@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://psyxo.co.uk/">
   <link rel="canonical" href="https://psyxo.co.uk/">
   <link rel="icon" href="img/psy-xo.webp" type="image/webp">
-  <link rel="stylesheet" href="site.css?v=online-2">
-  <script src="site.js?v=online-2" defer></script>
+  <link rel="stylesheet" href="site.css?v=boards-1">
+  <script src="site.js?v=boards-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -195,6 +195,12 @@
 
     <!-- ======================= PSYANCTUARY ======================= -->
     <section class="route" id="route-psyanctuary" data-title="Psyanctuary · A butterfly-collecting Twitch extension" hidden>
+      <nav class="subnav" aria-label="Psyanctuary">
+        <div class="wrap">
+          <a href="#psyanctuary" aria-current="page">The game</a>
+          <a href="#leaderboard">Leaderboard</a>
+        </div>
+      </nav>
 
       <div class="hero">
         <div class="sky" aria-hidden="true"></div>
@@ -360,6 +366,45 @@
           <a class="btn btn-gold" href="https://www.twitch.tv/psy_xo" rel="noopener" target="_blank"><svg class="ico" aria-hidden="true"><use href="#i-twitch"/></svg> Watch Psy_XO on Twitch</a>
         </div>
       </section>
+    </section>
+
+    <!-- ======================= LEADERBOARD (inside Psyanctuary; site.js draws it from the game's server) ======================= -->
+    <section class="route" id="route-leaderboard" data-title="Leaderboard · Psyanctuary" hidden>
+      <nav class="subnav" aria-label="Psyanctuary">
+        <div class="wrap">
+          <a href="#psyanctuary">The game</a>
+          <a href="#leaderboard" aria-current="page">Leaderboard</a>
+        </div>
+      </nav>
+      <div class="boards-hero">
+        <div class="sky" aria-hidden="true"></div>
+        <div class="wrap narrow center">
+          <p class="eyebrow">The Psyonics' collections</p>
+          <h1>The keepers of Psyanctuary</h1>
+          <p class="lead">Every butterfly here was found by somebody watching along. These are the Psyonics with the fullest gardens, the rarest wings and the most faithful streaks.</p>
+        </div>
+      </div>
+      <div class="wrap boards-wrap">
+        <p class="boards-note" data-boards-note role="status">Loading the leaderboard…</p>
+        <div class="boards" data-boards hidden>
+            <section class="board" aria-labelledby="board-found">
+              <h2 id="board-found">Fullest gardens</h2>
+              <p>Different butterflies found</p>
+              <ol data-board="found"></ol>
+            </section>
+            <section class="board" aria-labelledby="board-rarity">
+              <h2 id="board-rarity">Rarest wings</h2>
+              <p>A score out of 100 for rare finds and stars</p>
+              <ol data-board="rarity"></ol>
+            </section>
+            <section class="board" aria-labelledby="board-streak">
+              <h2 id="board-streak">Longest streaks</h2>
+              <p>Streams in a row, still going</p>
+              <ol data-board="streak"></ol>
+            </section>
+        </div>
+        <p class="boards-foot">Want to join them? Check in once each stream and see which butterfly finds you. <a href="#psyanctuary">See how it works</a></p>
+      </div>
     </section>
 
     <!-- ======================= PRIVACY / TERMS ======================= -->

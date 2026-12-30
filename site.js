@@ -2,7 +2,7 @@
 // The privacy notice and terms are read from privacy.html and terms.html in this site (copies of the
 // game server's /privacy.html and /terms.html, which the Twitch panel links to: keep them in step).
 (() => {
-  const routes = ['overview', 'psyanctuary', 'privacy', 'terms'];
+  const routes = ['overview', 'psyanctuary', 'leaderboard', 'privacy', 'terms'];
   const loaded = {};
   let title = document.title;
 
@@ -38,8 +38,9 @@
       }
     }
     document.querySelectorAll('.tabs a, .foot-links a[data-route]').forEach(a => {
-      if (a.dataset.route === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      if (a.dataset.route === (name === 'leaderboard' ? 'psyanctuary' : name)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    if (name === 'leaderboard') boards();
     if (scroll) window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -143,6 +144,34 @@
       small.textContent = known ? `${n.toLocaleString('en-GB')} online` : small.dataset.usual;
       small.classList.toggle('is-online', known);
     });
+  }
+
+  // The leaderboard: asked for only when somebody opens it, and again after a minute. Names come from Twitch and are only ever put in as text.
+  let boardsAsked = 0, boardsDrawn = false;
+  async function boards() {
+    if (Date.now() - boardsAsked < MIN) return;
+    boardsAsked = Date.now();
+    const note = document.querySelector('[data-boards-note]'), box = document.querySelector('[data-boards]');
+    const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+    try {
+      const v = await ask('leaderboard'), UNIT = { found: n => n === 1 ? 'butterfly' : 'butterflies', rarity: () => 'points', streak: n => n === 1 ? 'stream' : 'streams' };
+      let any = false;
+      box.querySelectorAll('[data-board]').forEach(list => {
+        const key = list.dataset.board, rows = (Array.isArray(v[key]) ? v[key] : []).filter(r => typeof r?.name === 'string' && Number.isFinite(r.value)).slice(0, 10);
+        any ||= rows.length > 0; list.closest('.board').hidden = !rows.length;
+        list.replaceChildren(...rows.map(r => {
+          const li = el('li', r.rank <= 3 ? 'medal m' + r.rank : '', ''), who = el('span', 'who', ''), val = el('span', 'val', r.value.toLocaleString('en-GB')), extra = r.title || (r.best && `Rarest find: ${r.best}`);
+          who.append(el('b', '', r.name)); if (extra) who.append(el('small', r.best ? 'best ' + String(r.best).toLowerCase().replace(/[^a-z]/g, '') : '', extra));
+          val.append(el('span', 'sr-only', ' ' + UNIT[key](r.value))); li.append(el('i', 'rank', r.rank), who, val);
+          return li;
+        }));
+      });
+      boardsDrawn = any; box.hidden = !any; note.hidden = any;
+      if (!any) note.textContent = 'Nobody is on the list yet. The first garden could be yours.';
+    } catch {
+      boardsAsked = 0; if (boardsDrawn) return;      // what is there stays
+      note.hidden = false; note.textContent = 'The leaderboard is resting just now. Please try again in a little while.';
+    }
   }
 
   async function look() {
