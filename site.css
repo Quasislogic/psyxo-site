@@ -510,6 +510,10 @@ button.btn { font-family: var(--body); cursor: pointer; -webkit-appearance: none
 .board .who small { margin-top: 1px; color: var(--muted); font-size: 12.5px; }
 .board .best.psyonic { color: #d9a6ff; } .board .best.legendary { color: var(--gold); } .board .best.epic { color: #c4a6ff; } .board .best.seasonal { color: #f5a8cf; } .board .best.rare { color: #93c5fd; }
 .board .val { font: 600 17px var(--body); color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+.boards-more { margin-top: 64px; padding-top: 52px; border-top: 1px solid var(--line); }
+.boards-head { max-width: 640px; margin: 0 auto 22px; text-align: center; } .boards-head p { margin-top: 10px; color: var(--muted); }
+.board-pick { width: 100%; min-height: 44px; margin: 0 0 12px; padding: 0 12px; border: 1px solid #f0c97955; border-radius: 12px; background: #241a3d; color: var(--gold); font: 600 15px var(--body); cursor: pointer; }
+.boards-more[hidden] { display: none; }
 .boards-note { padding: 30px 0 50px; text-align: center; color: var(--muted); }
 .boards-foot { margin-top: 40px; text-align: center; color: var(--muted); }
 .board[hidden], .boards[hidden], .boards-note[hidden] { display: none; }

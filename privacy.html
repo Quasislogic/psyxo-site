@@ -83,5 +83,9 @@
   <h2>Changes</h2>
   <p>If this notice changes, the date at the top changes with it.</p>
 </main>
+<script>
+  // The newest version of this notice comes from the game itself. Without an answer, the text above stands.
+  fetch('https://psyanctuary.psyxo.co.uk/api/privacy', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(v => { if (v?.html) document.querySelector('main').innerHTML = v.html; }).catch(() => {});
+</script>
 </body>
 </html>

@@ -147,26 +147,50 @@
   }
 
   // The leaderboard: asked for only when somebody opens it, and again after a minute. Names come from Twitch and are only ever put in as text.
+  // The server can send more lists with words of their own (`more`); without them nothing is there.
   let boardsAsked = 0, boardsDrawn = false;
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+  const figure = n => n.toLocaleString('en-GB', n >= 1e5 ? { notation: 'compact', maximumFractionDigits: 1 } : {});
+  const rowsOf = list => (Array.isArray(list) ? list : []).filter(r => (typeof r?.name === 'string' || r?.name === null) && Number.isFinite(r.value)).slice(0, 10);
+  function rowOf(r, unit, extra, cls = '') {
+    const li = el('li', r.rank <= 3 ? 'medal m' + r.rank : '', ''), who = el('span', 'who', ''), val = el('span', 'val', figure(r.value));
+    who.append(el('b', r.name === null ? 'shy' : '', r.name ?? 'A shy Psyonic'));      // null: they have hidden their name
+    if (extra) who.append(el('small', cls, extra));
+    val.append(el('span', 'sr-only', ' ' + unit)); li.append(el('i', 'rank', r.rank), who, val);
+    return li;
+  }
+  function drawMore(more) {
+    const box = document.querySelector('[data-more]'), lists = (Array.isArray(more?.boards) ? more.boards : []).filter(b => rowsOf(b?.rows).length);
+    const open = box.querySelector('select')?.value;      // what somebody has chosen stays chosen
+    box.hidden = !lists.length; if (!lists.length) return box.replaceChildren();
+    const grid = el('div', 'boards', '');
+    grid.append(...lists.map((b, i) => {
+      const card = el('section', 'board', ''), title = el('h2', '', b.title ?? ''), list = el('ol', '', ''), units = Array.isArray(b.unit) ? b.unit : ['', ''], parts = (Array.isArray(b.parts) ? b.parts : []).filter(q => rowsOf(q?.rows).length);
+      const draw = rows => list.replaceChildren(...rowsOf(rows).map(r => rowOf(r, units[r.value === 1 ? 0 : 1], r.note)));
+      title.id = 'board-more-' + i; card.setAttribute('aria-labelledby', title.id); card.append(title, el('p', '', b.text ?? '')); draw(b.rows);
+      if (parts.length) {
+        const pick = el('select', 'board-pick', ''); pick.setAttribute('aria-label', b.title ?? ''); pick.append(new Option(b.name ?? '', ''), ...parts.map(q => new Option(q.name, q.name)));
+        const show = () => draw((parts.find(q => q.name === pick.value) ?? b).rows);
+        if (parts.some(q => q.name === open)) { pick.value = open; show(); }
+        pick.addEventListener('change', show); card.append(pick);
+      }
+      card.append(list); return card;
+    }));
+    const head = el('div', 'boards-head', ''); head.append(el('h2', '', more.title ?? ''), el('p', '', more.text ?? '')); box.replaceChildren(head, grid);
+  }
   async function boards() {
     if (Date.now() - boardsAsked < MIN) return;
     boardsAsked = Date.now();
     const note = document.querySelector('[data-boards-note]'), box = document.querySelector('[data-boards]');
-    const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
     try {
       const v = await ask('leaderboard'), UNIT = { found: n => n === 1 ? 'butterfly' : 'butterflies', rarity: () => 'points', streak: n => n === 1 ? 'stream' : 'streams' };
       let any = false;
       box.querySelectorAll('[data-board]').forEach(list => {
-        const key = list.dataset.board, rows = (Array.isArray(v[key]) ? v[key] : []).filter(r => (typeof r?.name === 'string' || r?.name === null) && Number.isFinite(r.value)).slice(0, 10);
+        const key = list.dataset.board, rows = rowsOf(v[key]);
         any ||= rows.length > 0; list.closest('.board').hidden = !rows.length;
-        list.replaceChildren(...rows.map(r => {
-          const li = el('li', r.rank <= 3 ? 'medal m' + r.rank : '', ''), who = el('span', 'who', ''), val = el('span', 'val', r.value.toLocaleString('en-GB')), extra = r.title || (r.best && `Rarest find: ${r.best}`);
-          who.append(el('b', r.name === null ? 'shy' : '', r.name ?? 'A shy Psyonic'));      // null: they have hidden their name
-          if (extra) who.append(el('small', r.best ? 'best ' + String(r.best).toLowerCase().replace(/[^a-z]/g, '') : '', extra));
-          val.append(el('span', 'sr-only', ' ' + UNIT[key](r.value))); li.append(el('i', 'rank', r.rank), who, val);
-          return li;
-        }));
+        list.replaceChildren(...rows.map(r => rowOf(r, UNIT[key](r.value), r.title || (r.best && `Rarest find: ${r.best}`), r.best ? 'best ' + String(r.best).toLowerCase().replace(/[^a-z]/g, '') : '')));
       });
+      drawMore(v.more);
       boardsDrawn = any; box.hidden = !any; note.hidden = any;
       if (!any) note.textContent = 'Nobody is on the list yet. The first garden could be yours.';
     } catch {
